@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club Directory | Texas Volleyball Corner</title>
+  <meta name="description" content="North Texas club volleyball directory — browse NTR-affiliated clubs by area, with links to websites, age groups, and parent reviews." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .club-card {
+      background: var(--white);
+      border: 1px solid var(--gray-mid);
+      border-left: 5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .club-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .club-card.featured { border-left-color: var(--red); }
+    .club-info h3 {
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+      font-size: 1.1rem;
+    }
+    .club-meta {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      margin-bottom: 0.5rem;
+    }
+    .club-meta span { margin-right: 1rem; }
+    .club-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+    .club-tag {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+      background: var(--gray-light);
+      color: var(--navy);
+    }
+    .club-action { flex-shrink: 0; }
+    .club-action a {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border: 2px solid var(--navy);
+      border-radius: var(--radius);
+      color: var(--navy);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .club-action a:hover { background: var(--navy); color: var(--white); text-decoration: none; }
+    .featured-badge {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      background: var(--red);
+      color: var(--white);
+      border-radius: 2px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .submit-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .submit-box h3 { color: var(--white); margin-bottom: 0.5rem; }
+    .submit-box p { color: rgba(255,255,255,0.8); margin-bottom: 1.25rem; font-size: 0.95rem; }
+    @media (max-width: 600px) {
+      .club-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner">North Texas Region (NTR) Club Volleyball — A Guide for Real Parents</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="#FFFFFF" stroke="#BF0A30" stroke-width="2"/>
+          <path d="M5 14 Q18 8 31 14" stroke="#1B2A4A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M5 22 Q18 28 31 22" stroke="#1B2A4A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M10 4 Q6 18 10 32" stroke="#BF0A30" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M26 4 Q30 18 26 32" stroke="#BF0A30" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <line x1="18" y1="1" x2="18" y2="35" stroke="#1B2A4A" stroke-width="1.2" stroke-dasharray="3 3"/>
+        </svg>
+        <div class="logo-text">
+          <span class="word-texas">Texas </span><span class="word-volleyball">Volleyball </span><span class="word-corner">Corner</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="site-nav" id="siteNav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="club-volleyball-101.html">VB 101</a></li>
+          <li><a href="choosing-a-club.html">Choosing a Club</a></li>
+          <li><a href="tryouts.html">Tryouts</a></li>
+          <li><a href="tournament-survival.html">Tournaments</a></li>
+          <li><a href="officiating.html">Officiating</a></li>
+          <li><a href="venues.html">Venues</a></li>
+          <li><a href="pack-your-bag.html">Pack Your Bag</a></li>
+          <li><a href="club-directory.html" class="active">Club Directory</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> <span>›</span> Club Directory</p>
+      <h1>North Texas Club Directory</h1>
+      <p>There are over 100 clubs registered with the NTR. This is a starting point — not a complete list. Browse clubs, visit their websites, and do your research before tryouts.</p>
+    </div>
+  </div>
+
+  <main>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="callout" style="margin-bottom:2rem;">
+          <strong>This directory is growing.</strong> We're building this list from the ground up — NTR has 100+ clubs and we're working through them. Know a club we're missing? See incorrect info? <a href="mailto:info@texasvolleyballcorner.com">Email us</a> or use the submit form at the bottom of this page. Parent reviews are coming soon.
+        </div>
+
+        <!-- A -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">A</h2>
+
+        <div class="club-card featured">
+          <div class="club-info">
+            <h3>Atomic Volleyball Club <span class="featured-badge">In Our Directory</span></h3>
+            <div class="club-meta">
+              <span>📍 North Texas Region</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">An NTR-affiliated junior girls club competing in the North Texas Region. Visit their website for current tryout information, team levels, practice locations, and fee details.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://www.atomicvolleyballclub.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- D -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">D</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Drive Nation Volleyball</h3>
+            <div class="club-meta">
+              <span>📍 Dallas/Fort Worth Area</span>
+              <span>🏐 Girls &amp; Boys Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">One of the larger NTR clubs. Multiple teams across age groups. Visit their website for current season information.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Multiple Teams</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://drivenationsports.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- E -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">E</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Elevate Volleyball Club</h3>
+            <div class="club-meta">
+              <span>📍 North Texas Region</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">Competitive NTR club focused on excellence with integrity. Known for strong coaching culture and supportive team environment. Multiple age groups.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://www.elevatevolleyball.org/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- F -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">F</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Forge Dynasty Volleyball</h3>
+            <div class="club-meta">
+              <span>📍 North Texas Region</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">NTR-affiliated junior girls club. Visit their website for tryout dates, team levels, and current season information.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://www.forgedynasty.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Fort Worth Fire Volleyball Club</h3>
+            <div class="club-meta">
+              <span>📍 Fort Worth, TX</span>
+              <span>🏐 Girls &amp; Boys, Ages 11U–18U</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">NTR-sanctioned club competing in local DFW tournaments, out-of-state qualifiers, and national events. Practices begin in November, tournaments run December through May/June.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Boys &amp; Girls</span>
+              <span class="club-tag">11U–18U</span>
+              <span class="club-tag">Beach Program</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="http://www.fortworthfirevolleyball.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- K -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">K</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>360 Kaos Volleyball</h3>
+            <div class="club-meta">
+              <span>📍 North Texas Region</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">NTR-affiliated junior girls club. Visit their website for tryout information, team levels, and practice locations.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://www.360kaos.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- M -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">M</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>MadFrog Volleyball</h3>
+            <div class="club-meta">
+              <span>📍 Dallas/Fort Worth Area</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">One of the largest and most well-known clubs in the NTR. MadFrog fields many teams per age group at multiple competitive levels — from elite to development. A MadFrog "14-1" and "14-4" are completely different experiences. Research the specific team, not just the club name.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Large Club</span>
+              <span class="club-tag">Multiple Levels</span>
+              <span class="club-tag">Girls Junior</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://www.madfrogvb.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- N -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">N</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>No Limits Volleyball Club</h3>
+            <div class="club-meta">
+              <span>📍 HWY 121/183 area, NTR</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">Founded in 2015. USA Volleyball registered junior affiliate. Known for faith-based community values and genuine player development focus. Partners with local churches near HWY 121/183.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+              <span class="club-tag">Faith-Based</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://nolimitsvbc.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- S -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">S</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Dallas Skyline Juniors</h3>
+            <div class="club-meta">
+              <span>📍 Dallas Area</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">Established NTR club. Also hosts the North Texas Invitational tournament annually. Visit their website for team and tryout information.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+              <span class="club-tag">Tournament Host</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://skylinejuniors.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- T -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">T</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Texas Advantage Volleyball (TAV)</h3>
+            <div class="club-meta">
+              <span>📍 Dallas/Fort Worth Area</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">Long-established NTR club. Also hosts their own tournaments. Multiple age groups and team levels. One of the region's well-known programs.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+              <span class="club-tag">Tournament Host</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://www.tavvolleyball.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Texas Image Volleyball</h3>
+            <div class="club-meta">
+              <span>📍 Grand Prairie, TX</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">Well-established NTR club based in Grand Prairie. Also hosts tournaments at their facility including the annual Taylor's Gift tournament, which benefits a scholarship and organ donation foundation.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+              <span class="club-tag">Tournament Host</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://www.texasimagevolleyball.com/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- V -->
+        <h2 style="font-size:1rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--red); border-bottom:2px solid var(--gray-mid); padding-bottom:0.4rem; margin-bottom:1rem; margin-top:2rem;">V</h2>
+
+        <div class="club-card">
+          <div class="club-info">
+            <h3>Vision Volleyball Club</h3>
+            <div class="club-meta">
+              <span>📍 McKinney, TX (near Hwy 75)</span>
+              <span>🏐 Girls Junior Club</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--gray-text); margin:0.25rem 0 0.5rem;">State-of-the-art 5-court facility located off Highway 75 between Hwy 5 and S Airport Dr. Multiple age groups with a strong recruiting and college placement program.</p>
+            <div class="club-tags">
+              <span class="club-tag">NTR Affiliated</span>
+              <span class="club-tag">Girls Junior</span>
+              <span class="club-tag">Own Facility</span>
+              <span class="club-tag">College Recruiting Focus</span>
+            </div>
+          </div>
+          <div class="club-action">
+            <a href="https://visionvolleyballclub.net/" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <!-- Submit Box -->
+        <div class="submit-box">
+          <h3>🏐 Is your club missing?</h3>
+          <p>We're adding clubs as fast as we can. If you're a club director or a parent who wants to see your club listed — or if you have corrections to anything above — reach out. Parent reviews are coming in a future update.</p>
+          <a href="mailto:info@texasvolleyballcorner.com" class="btn btn-primary">Submit a Club →</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-text" style="font-family:'Oswald',sans-serif; font-weight:700; font-size:1rem;">
+          <span class="word-texas">Texas </span><span class="word-volleyball">Volleyball </span><span class="word-corner">Corner</span>
+        </div>
+        <p class="footer-tagline">A parent-to-parent guide to North Texas club volleyball. Not affiliated with NTR, USAV, or any club.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Getting Started</h4>
+        <ul>
+          <li><a href="club-volleyball-101.html">Club VB 101</a></li>
+          <li><a href="choosing-a-club.html">Choosing a Club</a></li>
+          <li><a href="tryouts.html">Tryouts</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tournament Life</h4>
+        <ul>
+          <li><a href="tournament-survival.html">Tournament Day</a></li>
+          <li><a href="officiating.html">Officiating</a></li>
+          <li><a href="venues.html">Venue Guide</a></li>
+          <li><a href="pack-your-bag.html">Pack Your Bag</a></li>
+          <li><a href="club-directory.html">Club Directory</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Texas Volleyball Corner. All rights reserved.</span>
+      <span>Independent parent resource. Not affiliated with NTR or USA Volleyball.</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const nav    = document.getElementById('siteNav');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', nav.classList.contains('open'));
+    });
+  </script>
+
+</body>
+</html>
